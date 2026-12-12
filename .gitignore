@@ -1,0 +1,26 @@
+node_modules/
+dist/
+*.tgz
+*.tmp
+.dsh-ref/
+real-plugin-dev/.dsh-src/
+.ptc-repl-*
+
+# One-off investigation scripts kept from the 0.3 upgrade; the docs only rely on
+# the three test suites plus render.mjs, harvest.mjs and compare-patch.mjs.
+real-plugin-dev/analyze-ops.mjs
+real-plugin-dev/asar-extract.mjs
+real-plugin-dev/asar-scan.mjs
+real-plugin-dev/dump-ops.mjs
+real-plugin-dev/find-install-fails.mjs
+real-plugin-dev/find-rollback.mjs
+real-plugin-dev/find-updates.mjs
+real-plugin-dev/harvest2.mjs
+real-plugin-dev/raw-ops.mjs
+real-plugin-dev/read-session.mjs
+real-plugin-dev/recent-ops.mjs
+real-plugin-dev/scan-hits.mjs
+real-plugin-dev/scan-ops.mjs
+real-plugin-dev/scan-session.mjs
+real-plugin-dev/scan-users.mjs
+real-plugin-dev/verify-reveal.mjs

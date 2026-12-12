@@ -1,0 +1,5 @@
+# Keep LF in the repository: the tarball is checked byte-for-byte against the
+# checkout, and pnpm packs git dependencies from the same files.
+* text=auto eol=lf
+*.png binary
+*.tgz binary

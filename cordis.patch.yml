@@ -1,0 +1,5 @@
+# Real Plugin bundle patch.
+# One host row: it serves the /dsh-real-plugin routes the browser half reads.
+- insert:
+    - id: real-plugin
+      name: 'dsh-real-plugin'

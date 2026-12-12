@@ -1,0 +1,65 @@
+{
+  "name": "dsh-real-plugin",
+  "version": "0.3.0",
+  "type": "module",
+  "description": "Real Plugin — 在「插件」页中新增 系统 / 官方 / 会话 / 社区 / MCP 服务器 / 技能 Skill 六个标签：系统组件按功能分组并带影响说明与就地配置，变更统一提示待重启/待刷新，并对外发布 realPlugin 服务供第三方插件复用。",
+  "icon": "./icon.svg",
+  "main": "index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./catalog": "./catalog.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "catalog.js",
+    "zh-descriptions.js",
+    "cordis.patch.yml",
+    "README.md",
+    "locale/zh.json",
+    "locale/en.json",
+    "icon.svg"
+  ],
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web",
+      "inject": [
+        "@deepseek-ai/dsh-client-locale",
+        "@deepseek-ai/dsh-api-remotes",
+        "@deepseek-ai/dsh-client-ui-plugin-manager"
+      ]
+    }
+  },
+  "engines": {
+    "node": ">=20.3",
+    "dsh": "^0.3.0-rc.1"
+  },
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/yuexian7/dsh-real-plugin.git"
+  },
+  "homepage": "https://github.com/yuexian7/dsh-real-plugin",
+  "bugs": {
+    "url": "https://github.com/yuexian7/dsh-real-plugin/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "plugin-manager",
+    "mcp",
+    "skills"
+  ],
+  "scripts": {
+    "test": "node real-plugin-dev/host.test.mjs && node real-plugin-dev/client-smoke.test.mjs && node real-plugin-dev/patch-edit.test.mjs",
+    "verify": "node scripts/verify-package.mjs",
+    "release:prepare": "node scripts/verify-package.mjs --release"
+  }
+}
