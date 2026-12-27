@@ -1,6 +1,6 @@
 {
   "name": "dsh-real-plugin",
-  "version": "0.3.0",
+  "version": "0.4.0",
   "type": "module",
   "description": "Real Plugin — 在「插件」页中新增 系统 / 官方 / 会话 / 社区 / MCP 服务器 / 技能 Skill 六个标签：系统组件按功能分组并带影响说明与就地配置，变更统一提示待重启/待刷新，并对外发布 realPlugin 服务供第三方插件复用。",
   "icon": "./icon.svg",
@@ -39,7 +39,7 @@
   },
   "engines": {
     "node": ">=20.3",
-    "dsh": "^0.3.0-rc.1"
+    "dsh": "^0.4.0-rc.1"
   },
   "license": "MIT",
   "repository": {

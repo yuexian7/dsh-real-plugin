@@ -1276,8 +1276,10 @@ function metaFor(ctx, moduleName) {
 function mcpRows(ctx) {
   const rows = []
   const hidden = new Set(readState().disabledTools)
-  let schemas = []
-  try { schemas = ctx.tools.schemas() } catch { /* registry busy: no tools listed */ }
+  // 0.4 exposes tool definitions, not pre-projected schemas. Do not serialize
+  // definitions: they include executable handlers and internal metadata.
+  let definitions = []
+  try { definitions = ctx.tools.getAll() } catch { /* registry busy: no tools listed */ }
   for (const entry of ctx.loader.entries()) {
     const options = entry?.options
     if (options?.name !== MCP_MODULE) continue
@@ -1301,7 +1303,7 @@ function mcpRows(ctx) {
       enabled: entry.disabled !== true,
       fiberPhase: fiberPhaseOf(entry),
       dynamic: JSON.stringify(raw).includes('__jsExpr'),
-      tools: schemas
+      tools: definitions
         .filter(schema => typeof schema?.name === 'string' && schema.name.startsWith(prefix))
         .map(schema => ({
           name: schema.name,
@@ -3339,9 +3341,9 @@ export function apply(ctx) {
       if (agent?.ctx?.tools === undefined) return
       const denied = readState().disabledTools
       if (denied.length === 0) return
-      let known
-      try { known = new Set(ctx.tools.schemas().map(schema => schema?.name)) } catch { return }
-      const target = denied.filter(name => known.has(name))
+      // A deny rule may precede registration (e.g. an MCP server still starting).
+      // run_code is a reserved entry, not an inherited tool.
+      const target = denied.filter(name => name !== 'run_code')
       if (target.length === 0) return
       try {
         restricts.set(agent.id, agent.ctx.tools.restrict({ deny: target }))
@@ -3359,6 +3361,5 @@ export function apply(ctx) {
     }
   }, 'real-plugin.routes')
 }
-
 
 

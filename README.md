@@ -15,7 +15,7 @@ DSH 把「已安装」硬编码在标签条第一位、「发现」用默认 ord
 
 ## 安装
 
-需要 DSH **0.3.0-rc.1**（桌面端）与 Node **20.3 或以上**。更低版本的 Host 会按
+需要 DSH **0.4.0-rc.1**（桌面端）与 Node **20.3 或以上**。更低版本的 Host 会按
 `engines.dsh` 拒绝加载，而不是带着半个页面运行。
 
 DSH 的插件安装入口支持两种地址：
@@ -24,13 +24,13 @@ DSH 的插件安装入口支持两种地址：
   `github:yuexian7/dsh-real-plugin`
   或 `https://github.com/yuexian7/dsh-real-plugin`
 - **Release 资产 URL**（不做 Git 探测，直接下载 tarball）：
-  `https://github.com/yuexian7/dsh-real-plugin/releases/download/v0.3.0/dsh-real-plugin-0.3.0.tgz`
+  `https://github.com/yuexian7/dsh-real-plugin/releases/download/v0.4.0/dsh-real-plugin-0.4.0.tgz`
 
-也可以从 Release 的 **Assets** 下载 `dsh-real-plugin-0.3.0.tgz` 后，把它的绝对路径填进安装框。
+也可以从 Release 的 **Assets** 下载 `dsh-real-plugin-0.4.0.tgz` 后，把它的绝对路径填进安装框。
 同名 `.tgz.sha256` 是该资产的 SHA-256；PowerShell 核对：
 
 ```powershell
-Get-FileHash -Algorithm SHA256 "$HOME\Downloads\dsh-real-plugin-0.3.0.tgz"
+Get-FileHash -Algorithm SHA256 "$HOME\Downloads\dsh-real-plugin-0.4.0.tgz"
 ```
 
 装好后刷新现有页面即可看到新标签；插件不会自行安装、也不会改动任何别的插件。
@@ -338,13 +338,18 @@ node real-plugin-dev/compare-patch.mjs     # 对比 profile 补丁与备份，�
 
 ## 兼容性
 
-当前对齐 DSH 0.3.0-rc.1（桌面端），`package.json` 里以 `engines.dsh: "^0.3.0-rc.1"`
+当前对齐 DSH 0.4.0-rc.1（桌面端），`package.json` 里以 `engines.dsh: "^0.4.0-rc.1"`
 声明，低于该版本的 Host 会拒绝加载而不是带着半个页面运行。分类、可配置性全部由
 DSH 上报的字段推导（`availability` / `official` / `optional` / configEditor /
 runtime.Config），没有自己维护的包名清单；以后新增官方 bundle 或组件会自动落位，
 没写 impact 的新组件安全地显示为只读。
 
-### 0.3 的 Remote 实参规则
+### 0.4 的工具注册表与系统组件
+
+MCP 服务器页通过 `ctx.tools.getAll()` 读取工具定义，只展示名称、说明与开关状态。新会话的停用规则
+不依赖服务器启动顺序。系统页补充了 59 个组件的功能分组与中文说明；未核实停用影响的组件仍不提供开关。
+
+### Remote 实参规则
 
 0.3 起 Client 的 Remote 走 typert 客户端，调用前按声明逐个校验实参个数：
 `pluginManager.listBundles` 声明了一个可选的 `{ names? }` 记录，所以连“列出全部”

@@ -182,7 +182,7 @@ function packageNameOfSpec(spec) {
 const ctx = {
   loader: { entries: () => rows },
   tools: {
-    schemas: () => [
+    getAll: () => [
       { name: 'mcp__hand__ping', description: 'ping the hand server' },
       { name: 'mcp__frompkg__thing', description: 'plugin tool' },
       { name: 'web_search', description: 'native search' },
@@ -440,6 +440,31 @@ try {
 await mod.runAction(ctx, 'tool.enable', { name: 'mcp__hand__ping', enabled: false })
 check('tool mask persisted', mod.readState().disabledTools.includes('mcp__hand__ping'), mod.readState())
 const mcp3 = await mod.buildMcp(ctx)
+// The 0.4 registry accepts inherited deny rules before any MCP tool is registered.
+{
+  let created, guard, denied, released = false
+  const cleanup = []
+  mod.apply({
+    ...ctx,
+    effect(fn) { const dispose = fn(); cleanup.push(dispose); return dispose },
+    provide: () => () => {},
+    webServer: { register: () => () => {} },
+    on(event, handler) { if (event === 'agent/created') created = handler; return () => {} },
+    tools: { getAll: () => [], guard(handler) { guard = handler; return () => {} } },
+  })
+  const agent = { id: 'late', ctx: { tools: { restrict(rule) { denied = rule.deny; return () => { released = true } } } } }
+  created({ agent })
+  check('new agents deny MCP tools before registration', denied?.includes('mcp__hand__ping'), denied)
+  check('running agents retain the execution guard', typeof guard({ name: 'mcp__hand__ping' }) === 'string' && guard({ name: 'web_search' }) === undefined)
+  for (const dispose of cleanup.reverse()) dispose()
+  check('unloading releases the inherited restrictions', released)
+  const { rowFacts } = await import('../catalog.js')
+  const { ZH_DESCRIPTIONS } = await import('../zh-descriptions.js')
+  for (const [id, group] of [['auxiliary-model', 'model'], ['session-environment', 'session'], ['tool-registry-ptc', 'tools'], ['ui-slots', 'ui']]) {
+    const facts = rowFacts(id)
+    check('0.4 component grouped with localized description: ' + id, facts.group === group && !!ZH_DESCRIPTIONS[id] && !facts.impact)
+  }
+}
 // ── panel placement (this plugin's own setting) ─────────────────────────────
 const uiDefault = await mod.runAction(ctx, 'ui.set', {})
 check('panel placement defaults to the plugins page', uiDefault.ui.sidebarMcp === false && uiDefault.ui.sidebarSkills === false, uiDefault)
